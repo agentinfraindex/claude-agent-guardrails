@@ -1,0 +1,55 @@
+# Copy this workflow into your infrastructure repository.
+# Planning needs real credentials, supplied through workload identity or a
+# repository secret. Set the real organization_id in your provider block.
+# PRs from forks cannot read repository secrets; use a trusted review process.
+name: Terraform policy check
+on:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: terraform-policy-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check out policy kit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: agentinfraindex/claude-agent-guardrails
+          # Pin this to a reviewed commit when adopting the workflow.
+          ref: main
+          path: .guardrails
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+        with:
+          terraform_version: '1.15.6'
+          terraform_wrapper: false
+      - name: Install pinned policy tools
+        run: |
+          .guardrails/scripts/install-tools.sh .policy-tools
+          echo "$PWD/.policy-tools" >> "$GITHUB_PATH"
+      - name: Plan and check before apply
+        run: |
+          set -euo pipefail
+          umask 077
+          terraform init -input=false
+          terraform plan -input=false -out=tfplan
+          terraform show -json tfplan > plan.json
+          conftest test --policy .guardrails/policy --data .guardrails/config plan.json
+      # Saved-plan variant: if an earlier trusted step already produced tfplan,
+      # omit init/plan above and run show + conftest against that same saved plan.
+      # Any later approved apply must use `terraform apply tfplan`; replanning
+      # would apply a different, unchecked plan.
+      # Never upload plan.json (or tfplan) as a public artifact. Sensitive values
+      # appear in plaintext in plan JSON; after_sensitive only marks them.
+      - name: Remove plan files
+        if: always()
+        run: rm -f plan.json tfplan

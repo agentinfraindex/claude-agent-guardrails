@@ -1,0 +1,10 @@
+title = "Agent Infra Index secret scanning"
+[extend]
+useDefault = true
+
+# Only this exact, deliberately invalid demo marker is exempted. Files and
+# directories are not exempted; a real credential beside the marker still fails.
+[[allowlists]]
+description = "Fake offline demo marker"
+regexTarget = "secret"
+regexes = ['''^sk-ant-fake-for-offline-demo$''']

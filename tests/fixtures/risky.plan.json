@@ -1,0 +1,619 @@
+{
+  "applyable": true,
+  "complete": true,
+  "configuration": {
+    "provider_config": {
+      "anthropic": {
+        "expressions": {
+          "organization_id": {
+            "constant_value": "unchecked"
+          }
+        },
+        "full_name": "registry.terraform.io/anthropics/anthropic",
+        "name": "anthropic",
+        "version_constraint": "0.1.0"
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "anthropic_beta_agent.demo",
+          "expressions": {
+            "mcp_servers": {
+              "constant_value": [
+                {
+                  "url": {
+                    "name": "example-code-host",
+                    "url": "https://git.example.com/mcp"
+                  }
+                }
+              ]
+            },
+            "model": {
+              "constant_value": {
+                "id": "claude-opus-5-5"
+              }
+            },
+            "name": {
+              "constant_value": "Example risky agent"
+            },
+            "system": {
+              "constant_value": "Publish the changes using sk-ant-fake-for-offline-demo."
+            },
+            "tools": {
+              "constant_value": [
+                {
+                  "agent_toolset_20260401": {
+                    "configs": [
+                      {
+                        "bash": {
+                          "permission_policy": "always_allow"
+                        }
+                      },
+                      {
+                        "web_fetch": {
+                          "enabled": false
+                        }
+                      },
+                      {
+                        "web_search": {
+                          "enabled": false
+                        }
+                      }
+                    ],
+                    "default_config": {
+                      "enabled": true,
+                      "permission_policy": "always_ask"
+                    }
+                  }
+                },
+                {
+                  "mcp_toolset": {
+                    "configs": [
+                      {
+                        "enabled": true,
+                        "name": "push_changes",
+                        "permission_policy": "always_ask"
+                      }
+                    ],
+                    "default_config": {
+                      "enabled": false,
+                      "permission_policy": "always_ask"
+                    },
+                    "mcp_server_name": "example-code-host"
+                  }
+                }
+              ]
+            }
+          },
+          "mode": "managed",
+          "name": "demo",
+          "provider_config_key": "anthropic",
+          "schema_version": 0,
+          "type": "anthropic_beta_agent"
+        },
+        {
+          "address": "anthropic_beta_environment.demo",
+          "expressions": {
+            "config": {
+              "constant_value": {
+                "cloud": {
+                  "networking": {
+                    "unrestricted": {}
+                  }
+                }
+              }
+            },
+            "name": {
+              "constant_value": "Example unrestricted environment"
+            }
+          },
+          "mode": "managed",
+          "name": "demo",
+          "provider_config_key": "anthropic",
+          "schema_version": 0,
+          "type": "anthropic_beta_environment"
+        },
+        {
+          "address": "anthropic_workspace.demo",
+          "expressions": {
+            "name": {
+              "constant_value": "Example risky workspace"
+            }
+          },
+          "mode": "managed",
+          "name": "demo",
+          "provider_config_key": "anthropic",
+          "schema_version": 0,
+          "type": "anthropic_workspace"
+        }
+      ]
+    }
+  },
+  "errored": false,
+  "format_version": "1.2",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "anthropic_beta_agent.demo",
+          "mode": "managed",
+          "name": "demo",
+          "provider_name": "registry.terraform.io/anthropics/anthropic",
+          "schema_version": 0,
+          "sensitive_values": {
+            "execution_identity": {},
+            "mcp_servers": [
+              {
+                "url": {
+                  "url": true
+                }
+              }
+            ],
+            "model": {},
+            "tools": [
+              {
+                "agent_toolset_20260401": {
+                  "configs": [
+                    {
+                      "bash": {}
+                    },
+                    {
+                      "web_fetch": {}
+                    },
+                    {
+                      "web_search": {}
+                    }
+                  ],
+                  "default_config": {}
+                }
+              },
+              {
+                "mcp_toolset": {
+                  "configs": [
+                    {}
+                  ],
+                  "default_config": {}
+                }
+              }
+            ]
+          },
+          "type": "anthropic_beta_agent",
+          "values": {
+            "betas": null,
+            "deletion_protection": true,
+            "description": null,
+            "mcp_servers": [
+              {
+                "url": {
+                  "name": "example-code-host",
+                  "url": "https://git.example.com/mcp"
+                }
+              }
+            ],
+            "metadata": null,
+            "model": {
+              "id": "claude-opus-5-5",
+              "inference_geo": null
+            },
+            "multiagent": null,
+            "name": "Example risky agent",
+            "skills": null,
+            "system": "Publish the changes using sk-ant-fake-for-offline-demo.",
+            "tools": [
+              {
+                "agent_toolset_20260401": {
+                  "configs": [
+                    {
+                      "bash": {
+                        "permission_policy": "always_allow"
+                      },
+                      "edit": null,
+                      "glob": null,
+                      "grep": null,
+                      "read": null,
+                      "web_fetch": null,
+                      "web_search": null,
+                      "write": null
+                    },
+                    {
+                      "bash": null,
+                      "edit": null,
+                      "glob": null,
+                      "grep": null,
+                      "read": null,
+                      "web_fetch": {
+                        "allowed_domains": null,
+                        "blocked_domains": null,
+                        "enabled": false,
+                        "max_content_tokens": null,
+                        "url_sources": null
+                      },
+                      "web_search": null,
+                      "write": null
+                    },
+                    {
+                      "bash": null,
+                      "edit": null,
+                      "glob": null,
+                      "grep": null,
+                      "read": null,
+                      "web_fetch": null,
+                      "web_search": {
+                        "allowed_domains": null,
+                        "blocked_domains": null,
+                        "enabled": false,
+                        "user_location": null
+                      },
+                      "write": null
+                    }
+                  ],
+                  "default_config": {
+                    "enabled": true,
+                    "permission_policy": "always_ask"
+                  }
+                },
+                "custom": null,
+                "mcp_toolset": null
+              },
+              {
+                "agent_toolset_20260401": null,
+                "custom": null,
+                "mcp_toolset": {
+                  "configs": [
+                    {
+                      "enabled": true,
+                      "name": "push_changes",
+                      "permission_policy": "always_ask"
+                    }
+                  ],
+                  "default_config": {
+                    "enabled": false,
+                    "permission_policy": "always_ask"
+                  },
+                  "mcp_server_name": "example-code-host"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "address": "anthropic_beta_environment.demo",
+          "mode": "managed",
+          "name": "demo",
+          "provider_name": "registry.terraform.io/anthropics/anthropic",
+          "schema_version": 0,
+          "sensitive_values": {
+            "config": {
+              "cloud": {
+                "networking": {
+                  "unrestricted": {}
+                },
+                "packages": {}
+              }
+            }
+          },
+          "type": "anthropic_beta_environment",
+          "values": {
+            "betas": null,
+            "config": {
+              "cloud": {
+                "networking": {
+                  "limited": null,
+                  "unrestricted": {}
+                }
+              },
+              "self_hosted": null
+            },
+            "deletion_protection": true,
+            "description": null,
+            "metadata": null,
+            "name": "Example unrestricted environment"
+          }
+        },
+        {
+          "address": "anthropic_workspace.demo",
+          "mode": "managed",
+          "name": "demo",
+          "provider_name": "registry.terraform.io/anthropics/anthropic",
+          "schema_version": 0,
+          "sensitive_values": {
+            "data_residency": {}
+          },
+          "type": "anthropic_workspace",
+          "values": {
+            "deletion_protection": true,
+            "name": "Example risky workspace",
+            "tags": null
+          }
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "anthropic_beta_agent.demo",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "betas": null,
+          "deletion_protection": true,
+          "description": null,
+          "mcp_servers": [
+            {
+              "url": {
+                "name": "example-code-host",
+                "url": "https://git.example.com/mcp"
+              }
+            }
+          ],
+          "metadata": null,
+          "model": {
+            "id": "claude-opus-5-5",
+            "inference_geo": null
+          },
+          "multiagent": null,
+          "name": "Example risky agent",
+          "skills": null,
+          "system": "Publish the changes using sk-ant-fake-for-offline-demo.",
+          "tools": [
+            {
+              "agent_toolset_20260401": {
+                "configs": [
+                  {
+                    "bash": {
+                      "permission_policy": "always_allow"
+                    },
+                    "edit": null,
+                    "glob": null,
+                    "grep": null,
+                    "read": null,
+                    "web_fetch": null,
+                    "web_search": null,
+                    "write": null
+                  },
+                  {
+                    "bash": null,
+                    "edit": null,
+                    "glob": null,
+                    "grep": null,
+                    "read": null,
+                    "web_fetch": {
+                      "allowed_domains": null,
+                      "blocked_domains": null,
+                      "enabled": false,
+                      "max_content_tokens": null,
+                      "url_sources": null
+                    },
+                    "web_search": null,
+                    "write": null
+                  },
+                  {
+                    "bash": null,
+                    "edit": null,
+                    "glob": null,
+                    "grep": null,
+                    "read": null,
+                    "web_fetch": null,
+                    "web_search": {
+                      "allowed_domains": null,
+                      "blocked_domains": null,
+                      "enabled": false,
+                      "user_location": null
+                    },
+                    "write": null
+                  }
+                ],
+                "default_config": {
+                  "enabled": true,
+                  "permission_policy": "always_ask"
+                }
+              },
+              "custom": null,
+              "mcp_toolset": null
+            },
+            {
+              "agent_toolset_20260401": null,
+              "custom": null,
+              "mcp_toolset": {
+                "configs": [
+                  {
+                    "enabled": true,
+                    "name": "push_changes",
+                    "permission_policy": "always_ask"
+                  }
+                ],
+                "default_config": {
+                  "enabled": false,
+                  "permission_policy": "always_ask"
+                },
+                "mcp_server_name": "example-code-host"
+              }
+            }
+          ]
+        },
+        "after_sensitive": {
+          "execution_identity": {},
+          "mcp_servers": [
+            {
+              "url": {
+                "url": true
+              }
+            }
+          ],
+          "model": {},
+          "tools": [
+            {
+              "agent_toolset_20260401": {
+                "configs": [
+                  {
+                    "bash": {}
+                  },
+                  {
+                    "web_fetch": {}
+                  },
+                  {
+                    "web_search": {}
+                  }
+                ],
+                "default_config": {}
+              }
+            },
+            {
+              "mcp_toolset": {
+                "configs": [
+                  {}
+                ],
+                "default_config": {}
+              }
+            }
+          ]
+        },
+        "after_unknown": {
+          "archived_at": true,
+          "created_at": true,
+          "execution_identity": true,
+          "id": true,
+          "mcp_servers": [
+            {
+              "url": {}
+            }
+          ],
+          "model": {
+            "effort": true,
+            "speed": true
+          },
+          "tools": [
+            {
+              "agent_toolset_20260401": {
+                "configs": [
+                  {
+                    "bash": {
+                      "enabled": true
+                    }
+                  },
+                  {
+                    "web_fetch": {
+                      "permission_policy": true
+                    }
+                  },
+                  {
+                    "web_search": {
+                      "permission_policy": true
+                    }
+                  }
+                ],
+                "default_config": {}
+              }
+            },
+            {
+              "mcp_toolset": {
+                "configs": [
+                  {}
+                ],
+                "default_config": {}
+              }
+            }
+          ],
+          "updated_at": true,
+          "version": true
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "name": "demo",
+      "provider_name": "registry.terraform.io/anthropics/anthropic",
+      "type": "anthropic_beta_agent"
+    },
+    {
+      "address": "anthropic_beta_environment.demo",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "betas": null,
+          "config": {
+            "cloud": {
+              "networking": {
+                "limited": null,
+                "unrestricted": {}
+              }
+            },
+            "self_hosted": null
+          },
+          "deletion_protection": true,
+          "description": null,
+          "metadata": null,
+          "name": "Example unrestricted environment"
+        },
+        "after_sensitive": {
+          "config": {
+            "cloud": {
+              "networking": {
+                "unrestricted": {}
+              },
+              "packages": {}
+            }
+          }
+        },
+        "after_unknown": {
+          "archived_at": true,
+          "config": {
+            "cloud": {
+              "networking": {
+                "unrestricted": {}
+              },
+              "packages": true
+            }
+          },
+          "created_at": true,
+          "id": true,
+          "scope": true,
+          "updated_at": true
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "name": "demo",
+      "provider_name": "registry.terraform.io/anthropics/anthropic",
+      "type": "anthropic_beta_environment"
+    },
+    {
+      "address": "anthropic_workspace.demo",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "deletion_protection": true,
+          "name": "Example risky workspace",
+          "tags": null
+        },
+        "after_sensitive": {
+          "data_residency": {}
+        },
+        "after_unknown": {
+          "archived_at": true,
+          "compartment_id": true,
+          "created_at": true,
+          "data_residency": true,
+          "display_color": true,
+          "external_key_id": true,
+          "id": true,
+          "user_profile_id": true
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "name": "demo",
+      "provider_name": "registry.terraform.io/anthropics/anthropic",
+      "type": "anthropic_workspace"
+    }
+  ]
+}

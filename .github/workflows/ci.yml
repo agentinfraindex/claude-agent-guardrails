@@ -1,0 +1,62 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install pinned policy tools with checksum verification
+        run: |
+          scripts/install-tools.sh .tools
+          echo "$PWD/.tools" >> "$GITHUB_PATH"
+      - name: Verify policies and offline demo
+        run: |
+          opa fmt --fail -l policy
+          opa check --strict policy
+          opa test policy config
+          conftest verify --policy policy --data config
+          scripts/demo.sh
+          scripts/check-edge-fixture.sh
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+        with:
+          terraform_version: '1.15.6'
+          terraform_wrapper: false
+      - name: Validate pinned provider examples
+        run: |
+          terraform fmt -check -recursive examples
+          for example in safe risky module-defaults; do
+            terraform -chdir="examples/$example" init -backend=false -input=false -lockfile=readonly
+            terraform -chdir="examples/$example" validate
+          done
+      - name: Verify offline fixture reproducibility
+        run: scripts/check-fixtures.sh
+      - name: Check public content
+        run: scripts/check-public.sh
+  secret-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # The CLI works for organizations without an action license or secrets.
+      - name: Install pinned tools with checksum verification
+        run: |
+          scripts/install-tools.sh .tools
+          echo "$PWD/.tools" >> "$GITHUB_PATH"
+      - name: Scan complete history and release tree
+        run: |
+          gitleaks git --redact
+          gitleaks dir --redact

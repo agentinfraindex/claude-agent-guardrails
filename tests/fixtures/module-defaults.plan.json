@@ -1,0 +1,447 @@
+{
+  "applyable": true,
+  "complete": true,
+  "configuration": {
+    "provider_config": {
+      "anthropic": {
+        "expressions": {
+          "organization_id": {
+            "constant_value": "unchecked"
+          }
+        },
+        "full_name": "registry.terraform.io/anthropics/anthropic",
+        "name": "anthropic",
+        "version_constraint": "0.1.0"
+      }
+    },
+    "root_module": {
+      "module_calls": {
+        "outer": {
+          "module": {
+            "module_calls": {
+              "inner": {
+                "module": {
+                  "resources": [
+                    {
+                      "address": "anthropic_beta_agent.defaults",
+                      "expressions": {
+                        "model": {
+                          "constant_value": {
+                            "id": "claude-opus-5-5"
+                          }
+                        },
+                        "name": {
+                          "constant_value": "Example default tools"
+                        },
+                        "tools": {
+                          "constant_value": [
+                            {
+                              "agent_toolset_20260401": {}
+                            }
+                          ]
+                        }
+                      },
+                      "mode": "managed",
+                      "name": "defaults",
+                      "provider_config_key": "anthropic",
+                      "schema_version": 0,
+                      "type": "anthropic_beta_agent"
+                    },
+                    {
+                      "address": "anthropic_beta_agent.unknown",
+                      "expressions": {
+                        "model": {
+                          "constant_value": {
+                            "id": "claude-opus-5-5"
+                          }
+                        },
+                        "name": {
+                          "constant_value": "Example unknown prompt"
+                        },
+                        "system": {
+                          "references": [
+                            "anthropic_workspace.demo.id",
+                            "anthropic_workspace.demo"
+                          ]
+                        }
+                      },
+                      "mode": "managed",
+                      "name": "unknown",
+                      "provider_config_key": "anthropic",
+                      "schema_version": 0,
+                      "type": "anthropic_beta_agent"
+                    },
+                    {
+                      "address": "anthropic_beta_spend_limit.demo",
+                      "expressions": {
+                        "amount": {
+                          "constant_value": "50000"
+                        },
+                        "period": {
+                          "constant_value": "monthly"
+                        },
+                        "scope": {
+                          "references": [
+                            "anthropic_workspace.demo.id",
+                            "anthropic_workspace.demo"
+                          ]
+                        }
+                      },
+                      "mode": "managed",
+                      "name": "demo",
+                      "provider_config_key": "anthropic",
+                      "schema_version": 0,
+                      "type": "anthropic_beta_spend_limit"
+                    },
+                    {
+                      "address": "anthropic_workspace.demo",
+                      "expressions": {
+                        "name": {
+                          "constant_value": "Example nested workspace"
+                        }
+                      },
+                      "mode": "managed",
+                      "name": "demo",
+                      "provider_config_key": "anthropic",
+                      "schema_version": 0,
+                      "type": "anthropic_workspace"
+                    }
+                  ]
+                },
+                "source": "./modules/inner"
+              }
+            }
+          },
+          "source": "./modules/outer"
+        }
+      }
+    }
+  },
+  "errored": false,
+  "format_version": "1.2",
+  "planned_values": {
+    "root_module": {
+      "child_modules": [
+        {
+          "address": "module.outer",
+          "child_modules": [
+            {
+              "address": "module.outer.module.inner",
+              "resources": [
+                {
+                  "address": "module.outer.module.inner.anthropic_beta_agent.defaults",
+                  "mode": "managed",
+                  "name": "defaults",
+                  "provider_name": "registry.terraform.io/anthropics/anthropic",
+                  "schema_version": 0,
+                  "sensitive_values": {
+                    "execution_identity": {},
+                    "model": {},
+                    "tools": [
+                      {
+                        "agent_toolset_20260401": {
+                          "configs": [],
+                          "default_config": {}
+                        }
+                      }
+                    ]
+                  },
+                  "type": "anthropic_beta_agent",
+                  "values": {
+                    "betas": null,
+                    "deletion_protection": true,
+                    "description": null,
+                    "mcp_servers": null,
+                    "metadata": null,
+                    "model": {
+                      "id": "claude-opus-5-5",
+                      "inference_geo": null
+                    },
+                    "multiagent": null,
+                    "name": "Example default tools",
+                    "skills": null,
+                    "system": null,
+                    "tools": [
+                      {
+                        "agent_toolset_20260401": {},
+                        "custom": null,
+                        "mcp_toolset": null
+                      }
+                    ]
+                  }
+                },
+                {
+                  "address": "module.outer.module.inner.anthropic_beta_agent.unknown",
+                  "mode": "managed",
+                  "name": "unknown",
+                  "provider_name": "registry.terraform.io/anthropics/anthropic",
+                  "schema_version": 0,
+                  "sensitive_values": {
+                    "execution_identity": {},
+                    "model": {}
+                  },
+                  "type": "anthropic_beta_agent",
+                  "values": {
+                    "betas": null,
+                    "deletion_protection": true,
+                    "description": null,
+                    "mcp_servers": null,
+                    "metadata": null,
+                    "model": {
+                      "id": "claude-opus-5-5",
+                      "inference_geo": null
+                    },
+                    "multiagent": null,
+                    "name": "Example unknown prompt",
+                    "skills": null,
+                    "tools": null
+                  }
+                },
+                {
+                  "address": "module.outer.module.inner.anthropic_beta_spend_limit.demo",
+                  "mode": "managed",
+                  "name": "demo",
+                  "provider_name": "registry.terraform.io/anthropics/anthropic",
+                  "schema_version": 0,
+                  "sensitive_values": {
+                    "scope": {
+                      "workspace": {}
+                    }
+                  },
+                  "type": "anthropic_beta_spend_limit",
+                  "values": {
+                    "amount": "50000",
+                    "betas": null,
+                    "period": "monthly",
+                    "scope": {
+                      "organization": null,
+                      "user": null,
+                      "workspace": {}
+                    }
+                  }
+                },
+                {
+                  "address": "module.outer.module.inner.anthropic_workspace.demo",
+                  "mode": "managed",
+                  "name": "demo",
+                  "provider_name": "registry.terraform.io/anthropics/anthropic",
+                  "schema_version": 0,
+                  "sensitive_values": {
+                    "data_residency": {}
+                  },
+                  "type": "anthropic_workspace",
+                  "values": {
+                    "deletion_protection": true,
+                    "name": "Example nested workspace",
+                    "tags": null
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "relevant_attributes": [
+    {
+      "attribute": [
+        "id"
+      ],
+      "resource": "module.outer.module.inner.anthropic_workspace.demo"
+    }
+  ],
+  "resource_changes": [
+    {
+      "address": "module.outer.module.inner.anthropic_beta_agent.defaults",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "betas": null,
+          "deletion_protection": true,
+          "description": null,
+          "mcp_servers": null,
+          "metadata": null,
+          "model": {
+            "id": "claude-opus-5-5",
+            "inference_geo": null
+          },
+          "multiagent": null,
+          "name": "Example default tools",
+          "skills": null,
+          "system": null,
+          "tools": [
+            {
+              "agent_toolset_20260401": {},
+              "custom": null,
+              "mcp_toolset": null
+            }
+          ]
+        },
+        "after_sensitive": {
+          "execution_identity": {},
+          "model": {},
+          "tools": [
+            {
+              "agent_toolset_20260401": {
+                "configs": [],
+                "default_config": {}
+              }
+            }
+          ]
+        },
+        "after_unknown": {
+          "archived_at": true,
+          "created_at": true,
+          "execution_identity": true,
+          "id": true,
+          "model": {
+            "effort": true,
+            "speed": true
+          },
+          "tools": [
+            {
+              "agent_toolset_20260401": {
+                "configs": true,
+                "default_config": true
+              }
+            }
+          ],
+          "updated_at": true,
+          "version": true
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "module_address": "module.outer.module.inner",
+      "name": "defaults",
+      "provider_name": "registry.terraform.io/anthropics/anthropic",
+      "type": "anthropic_beta_agent"
+    },
+    {
+      "address": "module.outer.module.inner.anthropic_beta_agent.unknown",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "betas": null,
+          "deletion_protection": true,
+          "description": null,
+          "mcp_servers": null,
+          "metadata": null,
+          "model": {
+            "id": "claude-opus-5-5",
+            "inference_geo": null
+          },
+          "multiagent": null,
+          "name": "Example unknown prompt",
+          "skills": null,
+          "tools": null
+        },
+        "after_sensitive": {
+          "execution_identity": {},
+          "model": {}
+        },
+        "after_unknown": {
+          "archived_at": true,
+          "created_at": true,
+          "execution_identity": true,
+          "id": true,
+          "model": {
+            "effort": true,
+            "speed": true
+          },
+          "system": true,
+          "updated_at": true,
+          "version": true
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "module_address": "module.outer.module.inner",
+      "name": "unknown",
+      "provider_name": "registry.terraform.io/anthropics/anthropic",
+      "type": "anthropic_beta_agent"
+    },
+    {
+      "address": "module.outer.module.inner.anthropic_beta_spend_limit.demo",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "amount": "50000",
+          "betas": null,
+          "period": "monthly",
+          "scope": {
+            "organization": null,
+            "user": null,
+            "workspace": {}
+          }
+        },
+        "after_sensitive": {
+          "scope": {
+            "workspace": {}
+          }
+        },
+        "after_unknown": {
+          "created_at": true,
+          "currency": true,
+          "id": true,
+          "is_enabled": true,
+          "scope": {
+            "workspace": {
+              "workspace_id": true
+            }
+          },
+          "updated_at": true
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "module_address": "module.outer.module.inner",
+      "name": "demo",
+      "provider_name": "registry.terraform.io/anthropics/anthropic",
+      "type": "anthropic_beta_spend_limit"
+    },
+    {
+      "address": "module.outer.module.inner.anthropic_workspace.demo",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "deletion_protection": true,
+          "name": "Example nested workspace",
+          "tags": null
+        },
+        "after_sensitive": {
+          "data_residency": {}
+        },
+        "after_unknown": {
+          "archived_at": true,
+          "compartment_id": true,
+          "created_at": true,
+          "data_residency": true,
+          "display_color": true,
+          "external_key_id": true,
+          "id": true,
+          "user_profile_id": true
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "module_address": "module.outer.module.inner",
+      "name": "demo",
+      "provider_name": "registry.terraform.io/anthropics/anthropic",
+      "type": "anthropic_workspace"
+    }
+  ]
+}

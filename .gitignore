@@ -1,0 +1,11 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+plan.json
+.work/
+.tools/
+.scan-tools/
+*.log
+.DS_Store

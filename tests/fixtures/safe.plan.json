@@ -1,0 +1,723 @@
+{
+  "applyable": true,
+  "complete": true,
+  "configuration": {
+    "provider_config": {
+      "anthropic": {
+        "expressions": {
+          "organization_id": {
+            "constant_value": "unchecked"
+          }
+        },
+        "full_name": "registry.terraform.io/anthropics/anthropic",
+        "name": "anthropic",
+        "version_constraint": "0.1.0"
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "anthropic_beta_agent.demo",
+          "expressions": {
+            "model": {
+              "constant_value": {
+                "id": "claude-opus-5-5"
+              }
+            },
+            "name": {
+              "constant_value": "Example research agent"
+            },
+            "system": {
+              "constant_value": "Research the provided documentation. Ask before changing files or running commands."
+            },
+            "tools": {
+              "constant_value": [
+                {
+                  "agent_toolset_20260401": {
+                    "configs": [
+                      {
+                        "bash": {
+                          "permission_policy": "always_ask"
+                        }
+                      },
+                      {
+                        "write": {
+                          "permission_policy": "always_ask"
+                        }
+                      },
+                      {
+                        "edit": {
+                          "permission_policy": "always_ask"
+                        }
+                      },
+                      {
+                        "web_fetch": {
+                          "allowed_domains": [
+                            "docs.example.com"
+                          ]
+                        }
+                      },
+                      {
+                        "web_search": {
+                          "enabled": false
+                        }
+                      }
+                    ],
+                    "default_config": {
+                      "enabled": true,
+                      "permission_policy": "always_ask"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "mode": "managed",
+          "name": "demo",
+          "provider_config_key": "anthropic",
+          "schema_version": 0,
+          "type": "anthropic_beta_agent"
+        },
+        {
+          "address": "anthropic_beta_environment.demo",
+          "expressions": {
+            "config": {
+              "constant_value": {
+                "cloud": {
+                  "networking": {
+                    "limited": {
+                      "allow_mcp_servers": false,
+                      "allow_package_managers": false,
+                      "allowed_hosts": [
+                        "docs.example.com"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "description": {
+              "constant_value": "Limited network for example research."
+            },
+            "name": {
+              "constant_value": "Example research environment"
+            }
+          },
+          "mode": "managed",
+          "name": "demo",
+          "provider_config_key": "anthropic",
+          "schema_version": 0,
+          "type": "anthropic_beta_environment"
+        },
+        {
+          "address": "anthropic_beta_spend_limit.demo",
+          "expressions": {
+            "amount": {
+              "constant_value": "50000"
+            },
+            "period": {
+              "constant_value": "monthly"
+            },
+            "scope": {
+              "references": [
+                "anthropic_workspace.demo.id",
+                "anthropic_workspace.demo"
+              ]
+            }
+          },
+          "mode": "managed",
+          "name": "demo",
+          "provider_config_key": "anthropic",
+          "schema_version": 0,
+          "type": "anthropic_beta_spend_limit"
+        },
+        {
+          "address": "anthropic_workspace.demo",
+          "expressions": {
+            "name": {
+              "constant_value": "Example research workspace"
+            }
+          },
+          "mode": "managed",
+          "name": "demo",
+          "provider_config_key": "anthropic",
+          "schema_version": 0,
+          "type": "anthropic_workspace"
+        }
+      ]
+    }
+  },
+  "errored": false,
+  "format_version": "1.2",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "anthropic_beta_agent.demo",
+          "mode": "managed",
+          "name": "demo",
+          "provider_name": "registry.terraform.io/anthropics/anthropic",
+          "schema_version": 0,
+          "sensitive_values": {
+            "execution_identity": {},
+            "model": {},
+            "tools": [
+              {
+                "agent_toolset_20260401": {
+                  "configs": [
+                    {
+                      "bash": {}
+                    },
+                    {
+                      "write": {}
+                    },
+                    {
+                      "edit": {}
+                    },
+                    {
+                      "web_fetch": {
+                        "allowed_domains": [
+                          false
+                        ]
+                      }
+                    },
+                    {
+                      "web_search": {}
+                    }
+                  ],
+                  "default_config": {}
+                }
+              }
+            ]
+          },
+          "type": "anthropic_beta_agent",
+          "values": {
+            "betas": null,
+            "deletion_protection": true,
+            "description": null,
+            "mcp_servers": null,
+            "metadata": null,
+            "model": {
+              "id": "claude-opus-5-5",
+              "inference_geo": null
+            },
+            "multiagent": null,
+            "name": "Example research agent",
+            "skills": null,
+            "system": "Research the provided documentation. Ask before changing files or running commands.",
+            "tools": [
+              {
+                "agent_toolset_20260401": {
+                  "configs": [
+                    {
+                      "bash": {
+                        "permission_policy": "always_ask"
+                      },
+                      "edit": null,
+                      "glob": null,
+                      "grep": null,
+                      "read": null,
+                      "web_fetch": null,
+                      "web_search": null,
+                      "write": null
+                    },
+                    {
+                      "bash": null,
+                      "edit": null,
+                      "glob": null,
+                      "grep": null,
+                      "read": null,
+                      "web_fetch": null,
+                      "web_search": null,
+                      "write": {
+                        "permission_policy": "always_ask"
+                      }
+                    },
+                    {
+                      "bash": null,
+                      "edit": {
+                        "permission_policy": "always_ask"
+                      },
+                      "glob": null,
+                      "grep": null,
+                      "read": null,
+                      "web_fetch": null,
+                      "web_search": null,
+                      "write": null
+                    },
+                    {
+                      "bash": null,
+                      "edit": null,
+                      "glob": null,
+                      "grep": null,
+                      "read": null,
+                      "web_fetch": {
+                        "allowed_domains": [
+                          "docs.example.com"
+                        ],
+                        "blocked_domains": null,
+                        "max_content_tokens": null,
+                        "url_sources": null
+                      },
+                      "web_search": null,
+                      "write": null
+                    },
+                    {
+                      "bash": null,
+                      "edit": null,
+                      "glob": null,
+                      "grep": null,
+                      "read": null,
+                      "web_fetch": null,
+                      "web_search": {
+                        "allowed_domains": null,
+                        "blocked_domains": null,
+                        "enabled": false,
+                        "user_location": null
+                      },
+                      "write": null
+                    }
+                  ],
+                  "default_config": {
+                    "enabled": true,
+                    "permission_policy": "always_ask"
+                  }
+                },
+                "custom": null,
+                "mcp_toolset": null
+              }
+            ]
+          }
+        },
+        {
+          "address": "anthropic_beta_environment.demo",
+          "mode": "managed",
+          "name": "demo",
+          "provider_name": "registry.terraform.io/anthropics/anthropic",
+          "schema_version": 0,
+          "sensitive_values": {
+            "config": {
+              "cloud": {
+                "networking": {
+                  "limited": {
+                    "allowed_hosts": [
+                      false
+                    ]
+                  }
+                },
+                "packages": {}
+              }
+            }
+          },
+          "type": "anthropic_beta_environment",
+          "values": {
+            "betas": null,
+            "config": {
+              "cloud": {
+                "networking": {
+                  "limited": {
+                    "allow_mcp_servers": false,
+                    "allow_package_managers": false,
+                    "allowed_hosts": [
+                      "docs.example.com"
+                    ]
+                  },
+                  "unrestricted": null
+                }
+              },
+              "self_hosted": null
+            },
+            "deletion_protection": true,
+            "description": "Limited network for example research.",
+            "metadata": null,
+            "name": "Example research environment"
+          }
+        },
+        {
+          "address": "anthropic_beta_spend_limit.demo",
+          "mode": "managed",
+          "name": "demo",
+          "provider_name": "registry.terraform.io/anthropics/anthropic",
+          "schema_version": 0,
+          "sensitive_values": {
+            "scope": {
+              "workspace": {}
+            }
+          },
+          "type": "anthropic_beta_spend_limit",
+          "values": {
+            "amount": "50000",
+            "betas": null,
+            "period": "monthly",
+            "scope": {
+              "organization": null,
+              "user": null,
+              "workspace": {}
+            }
+          }
+        },
+        {
+          "address": "anthropic_workspace.demo",
+          "mode": "managed",
+          "name": "demo",
+          "provider_name": "registry.terraform.io/anthropics/anthropic",
+          "schema_version": 0,
+          "sensitive_values": {
+            "data_residency": {}
+          },
+          "type": "anthropic_workspace",
+          "values": {
+            "deletion_protection": true,
+            "name": "Example research workspace",
+            "tags": null
+          }
+        }
+      ]
+    }
+  },
+  "relevant_attributes": [
+    {
+      "attribute": [
+        "id"
+      ],
+      "resource": "anthropic_workspace.demo"
+    }
+  ],
+  "resource_changes": [
+    {
+      "address": "anthropic_beta_agent.demo",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "betas": null,
+          "deletion_protection": true,
+          "description": null,
+          "mcp_servers": null,
+          "metadata": null,
+          "model": {
+            "id": "claude-opus-5-5",
+            "inference_geo": null
+          },
+          "multiagent": null,
+          "name": "Example research agent",
+          "skills": null,
+          "system": "Research the provided documentation. Ask before changing files or running commands.",
+          "tools": [
+            {
+              "agent_toolset_20260401": {
+                "configs": [
+                  {
+                    "bash": {
+                      "permission_policy": "always_ask"
+                    },
+                    "edit": null,
+                    "glob": null,
+                    "grep": null,
+                    "read": null,
+                    "web_fetch": null,
+                    "web_search": null,
+                    "write": null
+                  },
+                  {
+                    "bash": null,
+                    "edit": null,
+                    "glob": null,
+                    "grep": null,
+                    "read": null,
+                    "web_fetch": null,
+                    "web_search": null,
+                    "write": {
+                      "permission_policy": "always_ask"
+                    }
+                  },
+                  {
+                    "bash": null,
+                    "edit": {
+                      "permission_policy": "always_ask"
+                    },
+                    "glob": null,
+                    "grep": null,
+                    "read": null,
+                    "web_fetch": null,
+                    "web_search": null,
+                    "write": null
+                  },
+                  {
+                    "bash": null,
+                    "edit": null,
+                    "glob": null,
+                    "grep": null,
+                    "read": null,
+                    "web_fetch": {
+                      "allowed_domains": [
+                        "docs.example.com"
+                      ],
+                      "blocked_domains": null,
+                      "max_content_tokens": null,
+                      "url_sources": null
+                    },
+                    "web_search": null,
+                    "write": null
+                  },
+                  {
+                    "bash": null,
+                    "edit": null,
+                    "glob": null,
+                    "grep": null,
+                    "read": null,
+                    "web_fetch": null,
+                    "web_search": {
+                      "allowed_domains": null,
+                      "blocked_domains": null,
+                      "enabled": false,
+                      "user_location": null
+                    },
+                    "write": null
+                  }
+                ],
+                "default_config": {
+                  "enabled": true,
+                  "permission_policy": "always_ask"
+                }
+              },
+              "custom": null,
+              "mcp_toolset": null
+            }
+          ]
+        },
+        "after_sensitive": {
+          "execution_identity": {},
+          "model": {},
+          "tools": [
+            {
+              "agent_toolset_20260401": {
+                "configs": [
+                  {
+                    "bash": {}
+                  },
+                  {
+                    "write": {}
+                  },
+                  {
+                    "edit": {}
+                  },
+                  {
+                    "web_fetch": {
+                      "allowed_domains": [
+                        false
+                      ]
+                    }
+                  },
+                  {
+                    "web_search": {}
+                  }
+                ],
+                "default_config": {}
+              }
+            }
+          ]
+        },
+        "after_unknown": {
+          "archived_at": true,
+          "created_at": true,
+          "execution_identity": true,
+          "id": true,
+          "model": {
+            "effort": true,
+            "speed": true
+          },
+          "tools": [
+            {
+              "agent_toolset_20260401": {
+                "configs": [
+                  {
+                    "bash": {
+                      "enabled": true
+                    }
+                  },
+                  {
+                    "write": {
+                      "enabled": true
+                    }
+                  },
+                  {
+                    "edit": {
+                      "enabled": true
+                    }
+                  },
+                  {
+                    "web_fetch": {
+                      "allowed_domains": [
+                        false
+                      ],
+                      "enabled": true,
+                      "permission_policy": true
+                    }
+                  },
+                  {
+                    "web_search": {
+                      "permission_policy": true
+                    }
+                  }
+                ],
+                "default_config": {}
+              }
+            }
+          ],
+          "updated_at": true,
+          "version": true
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "name": "demo",
+      "provider_name": "registry.terraform.io/anthropics/anthropic",
+      "type": "anthropic_beta_agent"
+    },
+    {
+      "address": "anthropic_beta_environment.demo",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "betas": null,
+          "config": {
+            "cloud": {
+              "networking": {
+                "limited": {
+                  "allow_mcp_servers": false,
+                  "allow_package_managers": false,
+                  "allowed_hosts": [
+                    "docs.example.com"
+                  ]
+                },
+                "unrestricted": null
+              }
+            },
+            "self_hosted": null
+          },
+          "deletion_protection": true,
+          "description": "Limited network for example research.",
+          "metadata": null,
+          "name": "Example research environment"
+        },
+        "after_sensitive": {
+          "config": {
+            "cloud": {
+              "networking": {
+                "limited": {
+                  "allowed_hosts": [
+                    false
+                  ]
+                }
+              },
+              "packages": {}
+            }
+          }
+        },
+        "after_unknown": {
+          "archived_at": true,
+          "config": {
+            "cloud": {
+              "networking": {
+                "limited": {
+                  "allowed_hosts": [
+                    false
+                  ]
+                }
+              },
+              "packages": true
+            }
+          },
+          "created_at": true,
+          "id": true,
+          "scope": true,
+          "updated_at": true
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "name": "demo",
+      "provider_name": "registry.terraform.io/anthropics/anthropic",
+      "type": "anthropic_beta_environment"
+    },
+    {
+      "address": "anthropic_beta_spend_limit.demo",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "amount": "50000",
+          "betas": null,
+          "period": "monthly",
+          "scope": {
+            "organization": null,
+            "user": null,
+            "workspace": {}
+          }
+        },
+        "after_sensitive": {
+          "scope": {
+            "workspace": {}
+          }
+        },
+        "after_unknown": {
+          "created_at": true,
+          "currency": true,
+          "id": true,
+          "is_enabled": true,
+          "scope": {
+            "workspace": {
+              "workspace_id": true
+            }
+          },
+          "updated_at": true
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "name": "demo",
+      "provider_name": "registry.terraform.io/anthropics/anthropic",
+      "type": "anthropic_beta_spend_limit"
+    },
+    {
+      "address": "anthropic_workspace.demo",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "deletion_protection": true,
+          "name": "Example research workspace",
+          "tags": null
+        },
+        "after_sensitive": {
+          "data_residency": {}
+        },
+        "after_unknown": {
+          "archived_at": true,
+          "compartment_id": true,
+          "created_at": true,
+          "data_residency": true,
+          "display_color": true,
+          "external_key_id": true,
+          "id": true,
+          "user_profile_id": true
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "name": "demo",
+      "provider_name": "registry.terraform.io/anthropics/anthropic",
+      "type": "anthropic_workspace"
+    }
+  ]
+}

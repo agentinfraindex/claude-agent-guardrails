@@ -1,0 +1,32 @@
+# conftest --data config loads this mapping at data.guardrails.
+guardrails:
+  # Minor units of the organization's billing currency (USD cents: $500.00).
+  max_workspace_spend_cents: 50000
+  allowed_periods: [daily, weekly, monthly]
+  # Plain hostnames: includes the hostname itself and its subdomains.
+  allowed_sites: [docs.example.com, api.example.com]
+  # Package access may also reach code hosts; disable for tighter egress.
+  allow_package_managers: true
+  allow_mcp_servers: false
+  gated_policies: [always_ask]
+  allowed_always_allow_tools: []
+  allowed_custom_tools: []
+  allowed_aws_role_arns: []
+  # Heuristics, not a catalog of every possible code host or write operation.
+  code_host_pattern: '(?i)(github|gitlab|bitbucket|dev\.azure\.com|codeberg|sourcehut|(^|\.)git\.)'
+  commit_tool_pattern: '(?i)(commit|push|merge|pull_request|create_pr|open_pr|git_)'
+  code_write_pattern: '(?i)(create|update|delete|write|push|commit|merge|fork|approve|patch|upload|publish|remove|set|add)'
+  secret_tool_pattern: '(?i)(secret|credential|password|keychain|vault|1password|ssm|kms|get_env|printenv|dotenv)'
+  risky_tool_pattern: '(?i)(create|update|delete|write|push|merge|send|execute|exec|run|drop|remove|deploy|post|put)'
+  secret_patterns:
+    - 'sk-ant-'
+    - '(ghp_|github_pat_)'
+    - 'AKIA[0-9A-Z]{16}'
+    - 'xox[abpr]-'
+    - '-----BEGIN ([A-Z0-9 ]+ )?PRIVATE KEY-----'
+    - '(?i)(api_key|token|secret|password|authorization)["\x27]?\s*[:=]\s*["\x27]?(bearer\s+)?[A-Za-z0-9+/=_-]{20,}'
+  # Exact rule and resource address; a nonblank reason is required.
+  # - rule: CAG005
+  #   address: anthropic_beta_agent.ops
+  #   reason: Approved by the application owner; calls are gated in the app.
+  exceptions: []
