@@ -6,6 +6,9 @@ provider "registry.terraform.io/anthropics/anthropic" {
   constraints = "0.1.0"
   hashes = [
     "h1:OAm5eVlM7Nd72cQeurYJ+0o18u+zZBD1PSZX6bFdG00=",
+    "h1:bjar/QLEVLtNrFOhLdokadoyDyitMrzGf0bs9BJEFKQ=",
+    "h1:iwWcohuvC//rdNDlKskgvAKVbavmL/j5r2ME3J9MvXw=",
+    "h1:phcaYYdF8M7OnIr6Hz+lnXp4K+X1qpPH90m3Col+HcI=",
     "zh:0698da7ce048577c46322958c5703ef99b80e44e081e8f51ceb8a97bc9503b7d",
     "zh:231051bc21b41332584673605ed1ae0173cedeb831fc29d5261a1049bfd1a26a",
     "zh:2638d56c7c1ca246676e09333391ed46a3b394a322389717396ed3afdf02a343",
